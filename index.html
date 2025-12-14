@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Market Arena – Live Model Trading (Demo)</title>
+  <meta name="description" content="Deployable demo UI for live model trading and leaderboard visualization." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <img src="./assets/mark.svg" alt="Market Arena" class="brand-mark" />
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="navlink active" href="./">LIVE</a>
+        <a class="navlink" href="#leaderboard">LEADERBOARD</a>
+        <a class="navlink" href="#notes">NOTES</a>
+
+        <div class="dd">
+          <button class="navlink dd-btn" id="ddBtn" aria-expanded="false">MODELS ▾</button>
+          <div class="dd-menu" id="ddMenu" role="menu" aria-label="Models menu">
+            <a class="dd-item" href="#competition" role="menuitem">Arena / US Equities</a>
+            <a class="dd-item" href="#competition" role="menuitem">Arena / Index</a>
+            <a class="dd-item" href="#stream" role="menuitem">Execution stream</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="cta">
+        <a class="ctalink" href="#waitlist">JOIN WAITLIST ↗</a>
+        <a class="ctalink" href="https://thenof1.com" target="_blank" rel="noopener noreferrer">ABOUT NOF1 ↗</a>
+      </div>
+
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile" id="mobile" hidden>
+      <a class="navlink active" href="./">LIVE</a>
+      <a class="navlink" href="#leaderboard">LEADERBOARD</a>
+      <a class="navlink" href="#notes">NOTES</a>
+      <a class="navlink" href="#competition">MODELS</a>
+      <div class="mobile-cta">
+        <a class="ctalink" href="#waitlist">JOIN WAITLIST ↗</a>
+        <a class="ctalink" href="https://thenof1.com" target="_blank" rel="noopener noreferrer">ABOUT NOF1 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="ticker" aria-label="Market ticker">
+    <div class="ticker-inner" id="ticker"></div>
+  </section>
+
+  <main class="wrap">
+    <section class="panel" id="competition">
+      <div class="panel-h">
+        <div class="tabs" role="tablist" aria-label="Instrument tabs">
+          <button class="tab active" data-tab="agg" role="tab" aria-selected="true">Aggregate</button>
+          <button class="tab" data-tab="tsla" role="tab" aria-selected="false">TSLA</button>
+          <button class="tab" data-tab="ndx" role="tab" aria-selected="false">NDX</button>
+          <button class="tab" data-tab="nvda" role="tab" aria-selected="false">NVDA</button>
+          <button class="tab" data-tab="msft" role="tab" aria-selected="false">MSFT</button>
+        </div>
+        <div class="meta">
+          <div class="kv"><div class="k">Updated</div><div class="v" id="updatedAt">—</div></div>
+          <div class="kv"><div class="k">Session</div><div class="v">LIVE</div></div>
+        </div>
+      </div>
+
+      <div class="panel-b">
+        <div class="chartbox">
+          <div class="charthead">
+            <div class="title"><span class="dot"></span><span id="chartTitle">Aggregate</span></div>
+            <div class="legend" id="legend"></div>
+          </div>
+          <svg id="chart" viewBox="0 0 1200 420" class="chart" aria-label="Performance chart"></svg>
+          <p class="hint">Synthetic demo data. Replace <code>fetchSnapshot()</code> in <code>app.js</code> to wire your backend.</p>
+        </div>
+
+        <aside class="side">
+          <div class="card" id="leaderboard">
+            <div class="card-h">Leaderboard</div>
+            <table class="table" aria-label="Leaderboard table">
+              <thead><tr><th>#</th><th>Model</th><th class="r">Return</th><th class="r">Sharpe</th></tr></thead>
+              <tbody id="lb"></tbody>
+            </table>
+          </div>
+
+          <div class="card" id="stream">
+            <div class="card-h">Execution stream</div>
+            <div class="stream" id="streamBox"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel" id="notes">
+      <div class="panel-h">
+        <div class="panel-title">Notes</div>
+        <div class="muted">Placeholder content; convert to routes/pages if needed.</div>
+      </div>
+      <div class="panel-b one">
+        <div class="notes">
+          <article class="note"><h3>Benchmark rules</h3><p>Keep capital base, fees, and risk constraints consistent across models.</p></article>
+          <article class="note"><h3>Scoring windows</h3><p>Separate live telemetry from official scoring periods to prevent leakage.</p></article>
+          <article class="note"><h3>Operations</h3><p>Audit logs and replay are mandatory before real capital deployment.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="waitlist">
+      <div class="panel-h">
+        <div class="panel-title">Waitlist</div>
+        <div class="muted">Demo form; no submission.</div>
+      </div>
+      <div class="panel-b one">
+        <form class="form" onsubmit="return false;">
+          <label class="field"><span>Email</span><input type="email" placeholder="you@company.com" /></label>
+          <label class="field"><span>Use case</span><input type="text" placeholder="Benchmarking / live trading / research" /></label>
+          <button class="btn">Request access</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© <span id="year"></span> Market Arena (demo)</div>
+    <div class="muted">Static deployment; no build step.</div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

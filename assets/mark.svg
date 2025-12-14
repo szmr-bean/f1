@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48">
+  <rect x="2" y="6" width="36" height="36" rx="12" fill="#111"/>
+  <path d="M13 30 L20 18 L26 26 L31 16" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono','Courier New', monospace" font-weight="800" font-size="18" fill="#111">MARKET ARENA</text>
+</svg>
